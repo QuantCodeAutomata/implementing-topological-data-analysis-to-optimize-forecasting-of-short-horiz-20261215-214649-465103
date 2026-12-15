@@ -77,5 +77,11 @@ LEVERAGE_CAP = 5.0  # maximum weight w_t (Sec. 9.6)
 RISK_AVERSION = (2, 6, 10)  # quadratic-utility gamma values (Sec. 9.6)
 
 # ---------------------------------------------------------------- outputs
+# --- No-trade-minute sensitivity (slice check of the venue effect, Sec. 8.4) ---
+NO_TRADE_SHARE_BTC = 0.37  # share of no-trade one-minute BTC/USDT bars on Binance US (Sec. 8.4)
+NO_TRADE_SHARE_ETH = 0.55  # share of no-trade one-minute ETH/USDT bars on Binance US (Sec. 8.4)
+SENS_START = "2021-01-01"  # first day of the sensitivity slice; not a paper parameter
+SENS_END = "2022-06-30"  # last day of the sensitivity slice (out-of-sample 2022H1); not a paper parameter
+
 RESULTS_DIR = Path(__file__).resolve().parent.parent / "results"  # aggregate tables and figures
 VAR_SCALE_TO_30M = 6  # RV_hat_n is a per-five-minute-bar variance (Sec. 8.2); times n = 6 gives the 30-minute variance used in Sec. 9.6 (scaling not stated in the paper)

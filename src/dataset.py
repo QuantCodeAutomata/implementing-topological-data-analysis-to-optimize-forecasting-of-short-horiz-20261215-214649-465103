@@ -12,7 +12,7 @@ import pandas as pd
 from data.data_loader import load_minute_bars
 from src import config
 from src.topology import FEATURE_NAMES, compute_tda_features
-from src.volatility import (complete_minute_grid, minute_controls, repair_wicks,
+from src.volatility import (complete_minute_grid, minute_controls, repair_wicks, thin_minutes,
                             resample_bars, target_and_lags)
 
 log = logging.getLogger(__name__)
@@ -32,20 +32,24 @@ def ticker_of(asset: str) -> str:
 
 
 def build_dataset(asset: str, start: str = config.SAMPLE_START, end: str = config.SAMPLE_END,
-                  use_cache: bool = True) -> tuple[pd.DataFrame, dict]:
+                  use_cache: bool = True, no_trade_share: float = 0.0) -> tuple[pd.DataFrame, dict]:
     """Five-minute dataset for ``asset`` over ``[start, end]``.
 
     Returns a frame indexed by the UTC grid time t with columns ``y`` (log
     target), ``rv_target``, ``ret30``, HAR lags ``HAR_COLS``, controls
     ``RVROB_COLS``, ``flat_share_60``, ``volume5`` (volume of the five-minute bar
-    stamped t-5) and the twelve TDA features, plus a metadata dict. Rows whose
+    stamped t-5) and the twelve TDA features, plus a metadata dict.
+    ``no_trade_share > 0`` flattens that share of each day's lowest-volume
+    minutes before cleaning (``thin_minutes``; sensitivity check only). Rows whose
     target or HAR lags are missing are kept (NaN); models drop them.
     """
-    path = config.FEATURE_CACHE_DIR / f"{asset}_{start}_{end}_{CACHE_VERSION}.pkl"
+    thin_tag = f"_thin{no_trade_share:g}" if no_trade_share > 0 else ""
+    path = config.FEATURE_CACHE_DIR / f"{asset}_{start}_{end}{thin_tag}_{CACHE_VERSION}.pkl"
     meta_path = path.with_suffix(".json")
     if use_cache and path.exists() and meta_path.exists():
         return pd.read_pickle(path), json.loads(meta_path.read_text())
     bars, load_meta = load_minute_bars(ticker_of(asset), start, end)
+    bars = thin_minutes(bars, no_trade_share)
     repaired, n_repaired = repair_wicks(bars)
     minute = complete_minute_grid(repaired, start, end)
     bars5 = resample_bars(minute)

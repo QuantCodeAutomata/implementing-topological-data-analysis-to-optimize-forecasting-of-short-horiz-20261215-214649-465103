@@ -26,6 +26,7 @@ One-minute bars are loaded through the QuantX Dataloader (`data/data_loader.py`)
 | `python -m exp.exp3_regimes` | Terra/Luna and FTX crash windows, cumulative QLIKE gain, June 2023 SEC break (Sec. 9.4) |
 | `python -m exp.exp4_importance_ablations` | Feature importances and the degeneracy-flag / four-feature ablations (Sec. 9.5) |
 | `python -m exp.exp5_economic_value` | VaR coverage, volatility targeting and certainty-equivalent gains (Sec. 9.6) |
+| `python -m exp.sens_no_trade_minutes` | Sensitivity check on a 2021-01 to 2022-06 slice: TDA gains with and without the venue no-trade share of Sec. 8.4 (about 15 min) |
 
 `./reproduce.sh` runs the tests and all experiments in order. Results go to `results/`, and the
 comparison with the paper is in `results/RESULTS.md`.

@@ -5,7 +5,7 @@ import pandas as pd
 import pytest
 
 from src import config
-from src.volatility import (complete_minute_grid, minute_controls, repair_wicks, resample_bars,
+from src.volatility import (complete_minute_grid, minute_controls, repair_wicks, resample_bars, thin_minutes,
                             rogers_satchell, target_and_lags, yz_rolling, yz_weight)
 
 
@@ -90,3 +90,16 @@ def test_complete_minute_grid_keeps_gaps_missing(synthetic_minutes: pd.DataFrame
     full = complete_minute_grid(gappy, "2021-01-01", "2021-01-03")
     assert len(full) == 3 * 1440
     assert full["close"].isna().sum() == 10
+
+
+def test_thin_minutes_flattens_requested_share(synthetic_minutes: pd.DataFrame) -> None:
+    thinned = thin_minutes(synthetic_minutes, 0.4)
+    flat = ((thinned["open"] == thinned["high"]) & (thinned["high"] == thinned["low"])
+            & (thinned["low"] == thinned["close"]))
+    assert abs(flat.mean() - 0.4) < 0.02
+    assert (thinned.loc[flat, "volume"] == 0).all()
+    prev_close = thinned["close"].shift(1)
+    assert np.allclose(thinned.loc[flat, "close"].iloc[1:], prev_close[flat].iloc[1:])
+    pd.testing.assert_frame_equal(thin_minutes(synthetic_minutes, 0.0), synthetic_minutes)
+    with pytest.raises(ValueError):
+        thin_minutes(synthetic_minutes, 1.0)

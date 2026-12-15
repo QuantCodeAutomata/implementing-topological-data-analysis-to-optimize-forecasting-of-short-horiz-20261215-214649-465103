@@ -222,6 +222,34 @@ overshoot it in the paper.
 | BTC | 2 / 6 / 10 | 1.03 / 1.13 / 1.24 | 6 to 9 | not reproduced |
 | ETH | 2 / 6 / 10 | −0.21 / −0.19 / −0.16 | 17 to 32 | not reproduced |
 
+## Sensitivity check: venue no-trade minutes
+
+Sec. 8.4 reports that 37% of BTC/USDT and 55% of ETH/USDT one-minute bars on Binance US are
+no-trade bars (O = H = L = C), whereas the aggregated feed used here has essentially none. This check
+(`python -m exp.sens_no_trade_minutes`, `results/sens_no_trade_minutes.csv`) rebuilds the dataset on
+the slice 2021-01-01 to 2022-06-30 (out-of-sample 2022-01-01 to 2022-06-30, 52,123 five-minute
+observations), once unchanged and once after turning the lowest-volume 37% (BTC) or 55% (ETH) of each
+day's minutes into no-trade bars at the previous close. Everything else (target, controls, TDA
+features, walk-forward protocol, DM test) is identical. It is a check on a slice, not a reproduction
+of a paper table.
+
+QLIKE reduction from adding the TDA features (%, HLN-corrected DM in parentheses):
+
+| Asset | No-trade share (flat / degenerate) | HAR → HAR+TDA | HAR+RVrob → +TDA | XGBoost → XGBoost+TDA | XGBoost+RVrob → +TDA | QLIKE HAR-RV |
+|---|---|---|---|---|---|---|
+| BTC | 0 (0.00% / 0.00%) | 0.19 (1.00) | 0.20 (1.59) | −0.83 (−2.07) | −0.19 (−0.80) | 0.299 |
+| BTC | 0.37 (36.9% / 0.32%) | 1.90 (3.72) | 3.06 (2.37) | −1.45 (−1.09) | 0.81 (1.08) | 0.441 |
+| ETH | 0 (0.00% / 0.00%) | 0.15 (1.55) | 0.05 (0.88) | −1.11 (−3.29) | −0.22 (−1.06) | 0.239 |
+| ETH | 0.55 (55.0% / 5.15%) | 2.05 (3.55) | 1.12 (1.63) | −0.97 (−1.95) | 1.66 (1.80) | 0.709 |
+
+With no-trade minutes the QLIKE levels rise toward the paper's (paper full-period HAR-RV 0.639 BTC,
+1.035 ETH), the HAR TDA gains grow by a factor of 10 to 20 and become significant in the naive
+comparison, and the controlled XGBoost gain turns from negative to positive, though it stays
+insignificant on this half-year slice; the naive XGBoost gain stays negative. Flattening is an approximation of a thin venue (the minutes are
+chosen by volume, not by the venue's actual trading), so it shows the direction of the effect, not
+the paper's magnitude: part of the paper's topological gain is consistent with a liquidity
+(no-trade-minute) effect that the aggregated feed does not have.
+
 ## Deviations from the paper
 
 - **Data source and venue.** The paper uses Binance US BTC/USDT and ETH/USDT one-minute bars
@@ -238,9 +266,11 @@ overshoot it in the paper.
   - The paper itself notes, in its discussion of the data, that cleaner data could shrink the topological gain if part
     of the signal is a liquidity artifact.
   - Consistent with a less noisy target, all our loss levels are one third to one half of the paper's.
-  - **Cause of the gap not isolated.** No run isolates the venue as the cause of the smaller forecast
-    gains, because the paper's venue data cannot be obtained for 2022–2023. The cause of the gap in
-    Experiments 2–5 is therefore not identified. The in-sample signal properties (Experiment 1) do
+  - **Cause of the gap only partly isolated.** The paper's venue data cannot be obtained for
+    2022–2023, so no run uses it. The sensitivity check above shows on a slice that imposing the
+    paper's no-trade share moves loss levels and linear TDA gains toward the paper's values, but it
+    does not reach the paper's magnitudes, so the full cause of the gap in Experiments 2–5 is not
+    identified. The in-sample signal properties (Experiment 1) do
     reproduce on this data.
 - **Wick repair (Sec. 8.1).** The paper does not give the exact rule for a wick that "exceeds the body
   by more than 15%". We implement it relative to price: H > 1.15·max(O, C) is set to max(O, C), and

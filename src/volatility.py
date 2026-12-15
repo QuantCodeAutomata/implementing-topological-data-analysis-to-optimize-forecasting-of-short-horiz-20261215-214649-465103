@@ -139,3 +139,26 @@ def minute_controls(minute: pd.DataFrame, grid: pd.DatetimeIndex) -> pd.DataFram
         out[f"rr_{w}"] = np.log(rrw.reindex(grid).clip(lower=floor))
     out["flat_share_60"] = flat.rolling(60, min_periods=1).mean().shift(1).reindex(grid)
     return out
+
+
+def thin_minutes(bars: pd.DataFrame, flat_share: float) -> pd.DataFrame:
+    """Turn the lowest-volume minutes of each UTC day into no-trade bars.
+
+    A no-trade bar has O = H = L = C equal to the previous close and zero
+    volume (Sec. 8.1). Within each day the ``flat_share`` fraction of minutes
+    with the lowest volume is flattened, so the share of flat bars matches a
+    venue's no-trade rate (Sec. 8.4 reports 37% for BTC and 55% for ETH).
+    Ties in volume are broken by time order.
+    """
+    if not 0 <= flat_share < 1:
+        raise ValueError("flat_share must lie in [0, 1)")
+    out = bars.copy()
+    if flat_share == 0:
+        return out
+    rank = out.groupby(out.index.floor("1D"))["volume"].rank(pct=True, method="first")
+    flat = rank <= flat_share
+    prev_close = out["close"].where(~flat).ffill().shift(1)
+    for col in OHLC:
+        out.loc[flat, col] = prev_close[flat]
+    out.loc[flat, "volume"] = 0.0
+    return out.dropna(subset=["close"])
