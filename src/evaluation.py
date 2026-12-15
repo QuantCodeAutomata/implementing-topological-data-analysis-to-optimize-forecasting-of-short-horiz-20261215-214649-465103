@@ -85,3 +85,13 @@ def annualized_stats(strategy_returns: np.ndarray) -> dict[str, float]:
 def certainty_equivalent(mean: float, variance: float, gamma: float) -> float:
     """Quadratic-utility certainty equivalent CE = mu - gamma/2 sigma^2 (Sec. 9.6)."""
     return mean - 0.5 * gamma * variance
+
+
+def verdict(ours: float, paper: float) -> str:
+    """Comparison rule: within 10% of the paper's value with the same sign -> 'reproduced';
+    opposite sign or more than 50% off -> 'not reproduced'; otherwise 'partially reproduced'."""
+    if not np.isfinite(ours):
+        return "not reproduced"
+    if np.sign(ours) != np.sign(paper) or abs(ours - paper) > 0.5 * abs(paper):
+        return "not reproduced"
+    return "reproduced" if abs(ours - paper) <= 0.1 * abs(paper) else "partially reproduced"

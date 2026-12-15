@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Runs the test suite and every experiment from the repository root.
+set -e
+python -m pytest
+python -m exp.exp1_insample_correlations
+python -m exp.exp2_forecast_ladder
+python -m exp.exp3_regimes
+python -m exp.exp4_importance_ablations
+python -m exp.exp5_economic_value
