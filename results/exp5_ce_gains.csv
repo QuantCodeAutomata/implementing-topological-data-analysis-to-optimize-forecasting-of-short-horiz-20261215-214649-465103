@@ -1,0 +1,7 @@
+asset,gamma,ce_control_pct,ce_tda_pct,ce_gain_pct_per_year,paper_range_low,paper_range_high,verdict
+BTC,2,-8.78,-7.75,1.03,6.0,9.0,not reproduced
+BTC,6,-33.27,-32.13,1.13,6.0,9.0,not reproduced
+BTC,10,-57.75,-56.51,1.24,6.0,9.0,not reproduced
+ETH,2,-30.05,-30.26,-0.21,17.0,32.0,not reproduced
+ETH,6,-57.63,-57.82,-0.19,17.0,32.0,not reproduced
+ETH,10,-85.21,-85.38,-0.16,17.0,32.0,not reproduced

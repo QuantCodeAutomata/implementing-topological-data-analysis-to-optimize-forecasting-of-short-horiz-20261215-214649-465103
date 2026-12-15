@@ -1,0 +1,25 @@
+asset,regime,model,n,qlike,paper_qlike,lowest_in_cell,verdict
+BTC,Terra/Luna,HAR-RV,2017,0.1817,,False,
+BTC,Terra/Luna,HAR+RVrob,2017,0.1738,,False,
+BTC,Terra/Luna,HAR+RVrob+TDA,2017,0.1723,,False,
+BTC,Terra/Luna,XGBoost,2017,0.1762,,False,
+BTC,Terra/Luna,XGBoost+RVrob,2017,0.1549,0.5025,True,not reproduced
+BTC,Terra/Luna,XGBoost+RVrob+TDA,2017,0.155,0.4765,False,not reproduced
+BTC,FTX,HAR-RV,2593,0.2866,,False,
+BTC,FTX,HAR+RVrob,2593,0.2864,,True,
+BTC,FTX,HAR+RVrob+TDA,2593,0.2899,,False,
+BTC,FTX,XGBoost,2593,0.2918,,False,
+BTC,FTX,XGBoost+RVrob,2593,0.2897,0.5477,False,partially reproduced
+BTC,FTX,XGBoost+RVrob+TDA,2593,0.2893,0.5446,False,partially reproduced
+ETH,Terra/Luna,HAR-RV,2017,0.1704,,False,
+ETH,Terra/Luna,HAR+RVrob,2017,0.1603,,False,
+ETH,Terra/Luna,HAR+RVrob+TDA,2017,0.1604,,False,
+ETH,Terra/Luna,XGBoost,2017,0.1556,,False,
+ETH,Terra/Luna,XGBoost+RVrob,2017,0.1459,0.5492,True,not reproduced
+ETH,Terra/Luna,XGBoost+RVrob+TDA,2017,0.1466,0.525,False,not reproduced
+ETH,FTX,HAR-RV,2593,0.2477,,False,
+ETH,FTX,HAR+RVrob,2593,0.2371,1.2816,False,not reproduced
+ETH,FTX,HAR+RVrob+TDA,2593,0.237,1.3127,False,not reproduced
+ETH,FTX,XGBoost,2593,0.2409,,False,
+ETH,FTX,XGBoost+RVrob,2593,0.2331,1.2199,False,not reproduced
+ETH,FTX,XGBoost+RVrob+TDA,2593,0.2326,1.1846,True,not reproduced

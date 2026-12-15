@@ -1,0 +1,17 @@
+asset,metric,sample,n,ours,paper,verdict
+BTC,"corr(W2_D1, fwd 30m log-RV)",all windows,420749,0.6106,0.6,reproduced
+BTC,"corr(W2_D1, fwd 30m log-RV)",non-degenerate,420749,0.6106,0.6,
+BTC,"corr(TotPers_D0, trailing 60m log 1m-RV)",all windows,420755,0.789,0.83,reproduced
+BTC,"corr(TotPers_D0, trailing 60m log 1m-RV)",non-degenerate,420755,0.789,0.83,
+BTC,"corr(W2_D1, trailing 60m log 1m-RV)",all windows,420754,0.6989,,
+BTC,"corr(W2_D1, trailing 60m log 1m-RV)",non-degenerate,420754,0.6989,,
+BTC,"corr(TotPers_D0, fwd 30m log-RV)",all windows,420750,0.6746,,
+BTC,"corr(TotPers_D0, fwd 30m log-RV)",non-degenerate,420750,0.6746,,
+ETH,"corr(W2_D1, fwd 30m log-RV)",all windows,420749,0.6373,,
+ETH,"corr(W2_D1, fwd 30m log-RV)",non-degenerate,420749,0.6373,,
+ETH,"corr(TotPers_D0, trailing 60m log 1m-RV)",all windows,420755,0.8039,0.7,partially reproduced
+ETH,"corr(TotPers_D0, trailing 60m log 1m-RV)",non-degenerate,420755,0.8039,0.7,
+ETH,"corr(W2_D1, trailing 60m log 1m-RV)",all windows,420754,0.72,,
+ETH,"corr(W2_D1, trailing 60m log 1m-RV)",non-degenerate,420754,0.72,,
+ETH,"corr(TotPers_D0, fwd 30m log-RV)",all windows,420750,0.6975,,
+ETH,"corr(TotPers_D0, fwd 30m log-RV)",non-degenerate,420750,0.6975,,

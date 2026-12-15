@@ -1,0 +1,9 @@
+asset,model,alpha,n,violation_rate_pct,paper_pct,abs_gap_to_nominal,verdict
+BTC,XGBoost+RVrob,0.01,35040,1.16,3.56,0.16,not reproduced
+BTC,XGBoost+RVrob,0.05,35040,2.75,7.37,2.25,not reproduced
+BTC,XGBoost+RVrob+TDA,0.01,35040,1.16,3.5,0.16,not reproduced
+BTC,XGBoost+RVrob+TDA,0.05,35040,2.73,7.22,2.27,not reproduced
+ETH,XGBoost+RVrob,0.01,35039,1.4,6.45,0.4,not reproduced
+ETH,XGBoost+RVrob,0.05,35039,3.2,11.6,1.8,not reproduced
+ETH,XGBoost+RVrob+TDA,0.01,35039,1.43,6.11,0.43,not reproduced
+ETH,XGBoost+RVrob+TDA,0.05,35039,3.21,11.22,1.79,not reproduced

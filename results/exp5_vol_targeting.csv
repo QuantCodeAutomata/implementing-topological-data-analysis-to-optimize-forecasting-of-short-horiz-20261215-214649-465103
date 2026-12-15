@@ -1,0 +1,5 @@
+asset,model,n,realized_vol_pct,annual_mean_pct,paper_realized_vol_pct,verdict
+BTC,XGBoost+RVrob,35040,34.99,3.46,56.8,partially reproduced
+BTC,XGBoost+RVrob+TDA,35040,34.91,4.43,56.1,partially reproduced
+ETH,XGBoost+RVrob,35039,37.14,-16.26,76.0,not reproduced
+ETH,XGBoost+RVrob+TDA,35039,37.12,-16.48,73.4,partially reproduced
