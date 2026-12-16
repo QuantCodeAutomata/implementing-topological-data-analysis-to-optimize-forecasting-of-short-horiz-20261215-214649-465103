@@ -273,6 +273,23 @@ controlled XGBoost gain becomes significant (DM 2.63). For ETH, only the linear 
 paper; the XGBoost gains do not. All gains stay well below the paper's values. The venue's no-trade
 minutes therefore explain only part of the gap, and the cause of the rest was not identified.
 
+## Sensitivity check: XGBoost seed
+
+The paper does not state the XGBoost seed. `python -m exp.sens_xgb_seed` (`results/sens_xgb_seed.csv`)
+reruns the full 2022–2023 walk-forward of XGBoost+RVrob and XGBoost+RVrob+TDA with seeds 0, 1 and 2:
+
+| Asset | Seed | QLIKE XGBoost+RVrob | QLIKE XGBoost+RVrob+TDA | Reduction (%) | DM (HLN) |
+|---|---|---|---|---|---|
+| BTC | 0 | 0.3169 | 0.3170 | −0.04 | −0.21 |
+| BTC | 1 | 0.3165 | 0.3167 | −0.06 | −0.25 |
+| BTC | 2 | 0.3166 | 0.3165 | 0.04 | 0.16 |
+| ETH | 0 | 0.3575 | 0.3567 | 0.20 | 0.89 |
+| ETH | 1 | 0.3576 | 0.3564 | 0.34 | 1.09 |
+| ETH | 2 | 0.3573 | 0.3575 | −0.08 | −0.43 |
+
+Under every seed the controlled XGBoost topological gain stays within ±0.35% and is never significant,
+against the paper's 3.25% (BTC) and 5.9% (ETH). The seed therefore does not explain the gap.
+
 ## Deviations from the paper
 
 - **Data source and venue.** The paper uses Binance US BTC/USDT and ETH/USDT one-minute bars
@@ -315,7 +332,7 @@ minutes therefore explain only part of the gap, and the cause of the rest was no
 - **Thirty-minute variance in Sec. 9.6.** RV_hat is a per-five-minute-bar variance (Sec. 8.2). For VaR
   and volatility targeting it is multiplied by 6 to give a 30-minute variance. The paper does not state
   this scaling.
-- **Unspecified constants.** The XGBoost seed (0) is not specified in the paper. The feature-importance
+- **Unspecified constants.** The XGBoost seed (0) is not specified in the paper; seeds 1 and 2 give the same conclusions (see the seed sensitivity check). The feature-importance
   type is XGBoost's default (gain).
 - **Sample sizes.** The paper's out-of-sample sample has 209,910 BTC and 209,999 ETH observations;
   ours has 210,235 and 210,229, because our feed has almost no missing minutes.

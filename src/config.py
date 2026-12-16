@@ -55,6 +55,7 @@ XGB_COLSAMPLE_BYTREE = 0.8  # column subsampling (Sec. 8.3)
 XGB_MIN_CHILD_WEIGHT = 10  # minimum child weight (Sec. 8.3)
 XGB_REG_LAMBDA = 1.0  # L2 regularization lambda (Sec. 8.3)
 XGB_RANDOM_STATE = 0  # XGBoost seed; not specified in the paper
+SENS_XGB_SEEDS = (0, 1, 2)  # XGBoost seeds of the seed-sensitivity check; the paper does not specify a seed
 XGB_N_JOBS = 4  # XGBoost threads (not a paper parameter)
 OOS_START = "2022-01-01"  # first out-of-sample day (Sec. 8.6)
 REFIT_DAYS = 30  # refit every 30 days, predict the next 30 (Sec. 8.6)

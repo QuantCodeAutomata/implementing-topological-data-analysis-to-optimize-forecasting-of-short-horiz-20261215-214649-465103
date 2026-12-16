@@ -27,6 +27,7 @@ One-minute bars are loaded through the QuantX Dataloader (`data/data_loader.py`)
 | `python -m exp.exp4_importance_ablations` | Feature importances and the degeneracy-flag / four-feature ablations (Sec. 9.5) |
 | `python -m exp.exp5_economic_value` | VaR coverage, volatility targeting and certainty-equivalent gains (Sec. 9.6) |
 | `python -m exp.sens_no_trade_minutes` | Sensitivity check on a 2021-01 to 2022-06 slice: TDA gains with and without the venue no-trade share of Sec. 8.4 (about 15 min); `--full-sample` repeats the no-trade case over 2020–2023 (about 50 min) |
+| `python -m exp.sens_xgb_seed` | Sensitivity check: controlled XGBoost topological gain under XGBoost seeds 0, 1, 2 over 2022–2023 (about 10 min) |
 
 `./reproduce.sh` runs the tests and all experiments in order. Results go to `results/`, and the
 comparison with the paper is in `results/RESULTS.md`.
