@@ -245,10 +245,33 @@ QLIKE reduction from adding the TDA features (%, HLN-corrected DM in parentheses
 With no-trade minutes the QLIKE levels rise toward the paper's (paper full-period HAR-RV 0.639 BTC,
 1.035 ETH), the HAR TDA gains grow by a factor of 10 to 20 and become significant in the naive
 comparison, and the controlled XGBoost gain turns from negative to positive, though it stays
-insignificant on this half-year slice; the naive XGBoost gain stays negative. Flattening is an approximation of a thin venue (the minutes are
+insignificant on this half-year slice; the naive XGBoost gain stays negative. Flattening is an
+approximation of a thin venue (the minutes are
 chosen by volume, not by the venue's actual trading), so it shows the direction of the effect, not
 the paper's magnitude: part of the paper's topological gain is consistent with a liquidity
 (no-trade-minute) effect that the aggregated feed does not have.
+
+The same no-trade construction was then applied to the whole 2020–2023 sample, with out-of-sample
+2022–2023 as in Experiment 2 (`python -m exp.sens_no_trade_minutes --full-sample`,
+`results/sens_no_trade_minutes_full.csv`). Its QLIKE reductions (%, HLN-corrected DM in parentheses)
+are shown next to the unchanged Experiment 2 values (`results/exp2_dm_tests.csv`) and the paper's:
+
+| Asset | Comparison | Unchanged feed | With no-trade minutes | Paper |
+|---|---|---|---|---|
+| BTC | HAR-RV → HAR+TDA | 0.91 (7.76) | 1.78 (3.47) | 6.1 |
+| BTC | HAR+RVrob → HAR+RVrob+TDA | 0.78 (5.66) | 1.22 (3.79) | 3.30 (9.85) |
+| BTC | XGBoost → XGBoost+TDA | −0.06 (−0.28) | 0.51 (1.40) | 6.9 |
+| BTC | XGBoost+RVrob → XGBoost+RVrob+TDA | −0.04 (−0.21) | 0.88 (2.63) | 3.25 (8.94) |
+| ETH | HAR-RV → HAR+TDA | 0.90 (6.05) | 1.66 (7.28) | 7.2 |
+| ETH | HAR+RVrob → HAR+RVrob+TDA | 0.68 (6.84) | 0.94 (3.34) | 3.9 (7.57) |
+| ETH | XGBoost → XGBoost+TDA | 0.03 (0.10) | −0.91 (−3.25) | 14.1 |
+| ETH | XGBoost+RVrob → XGBoost+RVrob+TDA | 0.20 (0.89) | 0.01 (0.03) | 5.9 (7.84) |
+
+Over the full out-of-sample period, the no-trade minutes raise HAR-RV QLIKE to 0.460 (BTC) and 0.757
+(ETH), against the paper's 0.639 and 1.035. Every BTC gain moves toward the paper's value, and the
+controlled XGBoost gain becomes significant (DM 2.63). For ETH, only the linear gains move toward the
+paper; the XGBoost gains do not. All gains stay well below the paper's values. The venue's no-trade
+minutes therefore explain only part of the gap, and the cause of the rest was not identified.
 
 ## Deviations from the paper
 
@@ -267,9 +290,9 @@ the paper's magnitude: part of the paper's topological gain is consistent with a
     of the signal is a liquidity artifact.
   - Consistent with a less noisy target, all our loss levels are one third to one half of the paper's.
   - **Cause of the gap only partly isolated.** The paper's venue data cannot be obtained for
-    2022–2023, so no run uses it. The sensitivity check above shows on a slice that imposing the
-    paper's no-trade share moves loss levels and linear TDA gains toward the paper's values, but it
-    does not reach the paper's magnitudes, so the full cause of the gap in Experiments 2–5 is not
+    2022–2023, so no run uses it. The sensitivity check above imposes the paper's no-trade share,
+    on a slice and over the full sample. It moves loss levels, linear TDA gains and the BTC XGBoost
+    gains toward the paper's values, but they stay well below the paper's magnitudes, so the full cause of the gap in Experiments 2–5 is not
     identified. The in-sample signal properties (Experiment 1) do
     reproduce on this data.
 - **Wick repair (Sec. 8.1).** The paper does not give the exact rule for a wick that "exceeds the body
