@@ -86,3 +86,4 @@ SENS_END = "2022-06-30"  # last day of the sensitivity slice (out-of-sample 2022
 
 RESULTS_DIR = Path(__file__).resolve().parent.parent / "results"  # aggregate tables and figures
 VAR_SCALE_TO_30M = 6  # RV_hat_n is a per-five-minute-bar variance (Sec. 8.2); times n = 6 gives the 30-minute variance used in Sec. 9.6 (scaling not stated in the paper)
+SENS_VAR_SCALES = (1, 6)  # variance-scale factors compared in the Sec. 9.6 sensitivity check: 1 = per-five-minute variance, 6 = 30-minute variance (scaling not stated in the paper)

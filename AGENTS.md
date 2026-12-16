@@ -15,7 +15,7 @@ volatility-targeting exercises (Sec. 8–9).
 - `src/models.py`, `src/pipeline.py`: HAR-RV OLS and XGBoost, plus the expanding-window, purged walk-forward.
 - `src/evaluation.py`: QLIKE, MSE-log, the HLN-corrected DM test, VaR coverage, volatility targeting and CE.
 - `data/data_loader.py`: the only market-data path (QuantX Dataloader, `X:BTCUSD` / `X:ETHUSD` 1-minute bars).
-- `exp/`: one script per experiment plus the sensitivity checks `sens_no_trade_minutes.py` and `sens_xgb_seed.py`. Each writes aggregate CSVs and PNGs to `results/`.
+- `exp/`: one script per experiment plus the sensitivity checks `sens_no_trade_minutes.py`, `sens_xgb_seed.py` and `sens_var_scale.py`. Each writes aggregate CSVs and PNGs to `results/`.
 - `tests/`: pytest unit tests on synthetic inputs, plus `market_data`-marked tests on a small cached slice.
 - `results/RESULTS.md`: comparison with the paper, verdicts, deviations, and the items not reproduced.
 
@@ -33,6 +33,7 @@ python -m exp.exp4_importance_ablations
 python -m exp.exp5_economic_value
 python -m exp.sens_no_trade_minutes [--full-sample]
 python -m exp.sens_xgb_seed
+python -m exp.sens_var_scale
 ./reproduce.sh                          # tests plus every experiment
 ```
 

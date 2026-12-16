@@ -1,0 +1,9 @@
+asset,model,variance_scale,n,var_1pct_violation_pct,var_5pct_violation_pct,realized_vol_pct,mean_sq_return_over_30m_target
+BTC,XGBoost+RVrob,1,35040,8.31,14.34,85.59,0.539
+BTC,XGBoost+RVrob+TDA,1,35040,8.31,14.34,85.41,0.539
+BTC,XGBoost+RVrob,6,35040,1.16,2.75,34.99,0.539
+BTC,XGBoost+RVrob+TDA,6,35040,1.16,2.73,34.91,0.539
+ETH,XGBoost+RVrob,1,35039,9.66,16.04,90.93,0.616
+ETH,XGBoost+RVrob+TDA,1,35039,9.66,16.06,90.9,0.616
+ETH,XGBoost+RVrob,6,35039,1.4,3.2,37.14,0.616
+ETH,XGBoost+RVrob+TDA,6,35039,1.43,3.21,37.12,0.616

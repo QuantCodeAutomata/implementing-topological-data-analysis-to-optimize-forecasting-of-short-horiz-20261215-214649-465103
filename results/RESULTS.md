@@ -290,6 +290,32 @@ reruns the full 2022–2023 walk-forward of XGBoost+RVrob and XGBoost+RVrob+TDA 
 Under every seed the controlled XGBoost topological gain stays within ±0.35% and is never significant,
 against the paper's 3.25% (BTC) and 5.9% (ETH). The seed therefore does not explain the gap.
 
+## Sensitivity check: variance scale in the VaR and volatility-targeting exercises
+
+The paper does not state how the per-five-minute-bar forecast RV_hat_n (Sec. 8.2) is put on the
+30-minute scale of Sec. 9.6. `python -m exp.sens_var_scale` (`results/sens_var_scale.csv`) repeats the
+Sec. 9.6 exercises with the forecast used as is (factor 1) and multiplied by 6 (factor 6, the main
+configuration):
+
+| Asset | Model | Factor | VaR 1% violations | VaR 5% violations | Realized vol (40% target) |
+|---|---|---|---|---|---|
+| BTC | XGB+RVrob | 1 | 8.31% | 14.34% | 85.59% |
+| BTC | XGB+RVrob+TDA | 1 | 8.31% | 14.34% | 85.41% |
+| BTC | XGB+RVrob | 6 | 1.16% | 2.75% | 34.99% |
+| BTC | XGB+RVrob+TDA | 6 | 1.16% | 2.73% | 34.91% |
+| ETH | XGB+RVrob | 1 | 9.66% | 16.04% | 90.93% |
+| ETH | XGB+RVrob+TDA | 1 | 9.66% | 16.06% | 90.90% |
+| ETH | XGB+RVrob | 6 | 1.40% | 3.20% | 37.14% |
+| ETH | XGB+RVrob+TDA | 6 | 1.43% | 3.21% | 37.12% |
+
+The paper's violation rates (3.5–6.5% at 1%, 7.2–11.6% at 5%) and realized volatilities (56–76%) lie
+between the two factors. On this feed the mean squared 30-minute return is 0.539 (BTC) and 0.616 (ETH)
+times the mean 30-minute target variance, so the range-based target overstates close-to-close
+variance here, whereas the paper reports that it understates it on its venue (Sec. 9.6). The scale
+shifts the levels of both models together and does not change the comparison between them. Neither
+convention reproduces the paper's levels; the level gap is consistent with the difference in the
+price feed, but no run isolates that cause.
+
 ## Deviations from the paper
 
 - **Data source and venue.** The paper uses Binance US BTC/USDT and ETH/USDT one-minute bars
@@ -331,7 +357,7 @@ against the paper's 3.25% (BTC) and 5.9% (ETH). The seed therefore does not expl
   of the test block are dropped (5 observations per fold).
 - **Thirty-minute variance in Sec. 9.6.** RV_hat is a per-five-minute-bar variance (Sec. 8.2). For VaR
   and volatility targeting it is multiplied by 6 to give a 30-minute variance. The paper does not state
-  this scaling.
+  this scaling; the variance-scale sensitivity check reports the unscaled alternative.
 - **Unspecified constants.** The XGBoost seed (0) is not specified in the paper; seeds 1 and 2 give the same conclusions (see the seed sensitivity check). The feature-importance
   type is XGBoost's default (gain).
 - **Sample sizes.** The paper's out-of-sample sample has 209,910 BTC and 209,999 ETH observations;
